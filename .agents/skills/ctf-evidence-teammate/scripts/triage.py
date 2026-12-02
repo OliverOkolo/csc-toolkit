@@ -6,6 +6,7 @@ import codecs
 import json
 import os
 import stat
+from contextlib import contextmanager
 from pathlib import Path
 
 MAX_FILES = 12
@@ -49,9 +50,12 @@ def classify(prefix: bytes, complete: bool) -> str:
     return "unknown"
 
 
-def inspect(path: Path) -> dict:
-    """Inspect a regular file and verify its identity before reading."""
+@contextmanager
+def open_regular(path: Path):
+    """Open a regular file and verify its identity before reading."""
     if os.name == "nt":
+        if not hasattr(os.path, "isreserved"):
+            raise ValueError("Windows needs Python 3.13 or later")
         if path.drive.startswith("\\\\") or os.path.isreserved(path):
             raise ValueError("expected an ordinary local path")
         flags = os.O_RDONLY | os.O_BINARY
@@ -69,6 +73,11 @@ def inspect(path: Path) -> dict:
             raise ValueError("not a regular file")
         if not os.path.samestat(original, info):
             raise ValueError("file changed during inspection")
+        yield stream, info
+
+
+def inspect(path: Path) -> dict:
+    with open_regular(path) as (stream, info):
         prefix = stream.read(SAMPLE_BYTES)
     return {
         "type_hint": classify(prefix, complete=len(prefix) == info.st_size),

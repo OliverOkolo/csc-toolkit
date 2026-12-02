@@ -4,6 +4,7 @@
 [Cc][Hh][Aa][Nn][Gg][Ee][Ll][Oo][Gg].[Mm][Dd]
 .agent/
 .agents/
+__pycache__/
 
 # Publish the team skill while keeping other agent working files local.
 !/.agents/
