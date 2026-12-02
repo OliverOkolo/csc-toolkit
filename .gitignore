@@ -4,3 +4,10 @@
 [Cc][Hh][Aa][Nn][Gg][Ee][Ll][Oo][Gg].[Mm][Dd]
 .agent/
 .agents/
+
+# Publish the team skill while keeping other agent working files local.
+!/.agents/
+/.agents/*
+!/.agents/skills/
+/.agents/skills/*
+!/.agents/skills/ctf-evidence-teammate/
