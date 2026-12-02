@@ -50,14 +50,25 @@ def classify(prefix: bytes, complete: bool) -> str:
 
 
 def inspect(path: Path) -> dict:
-    """Inspect a regular file without following leaf symlinks or waiting on pipes."""
-    if not stat.S_ISREG(path.lstat().st_mode):
+    """Inspect a regular file and verify its identity before reading."""
+    if os.name == "nt":
+        if path.drive.startswith("\\\\") or os.path.isreserved(path):
+            raise ValueError("expected an ordinary local path")
+        flags = os.O_RDONLY | os.O_BINARY
+    else:
+        flags = os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK
+    original = path.lstat()
+    if not stat.S_ISREG(original.st_mode) or (
+        os.name == "nt" and original.st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT
+    ):
         raise ValueError("not a regular file")
-    descriptor = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    descriptor = os.open(path, flags)
     with os.fdopen(descriptor, "rb", buffering=0) as stream:
         info = os.fstat(stream.fileno())
         if not stat.S_ISREG(info.st_mode):
             raise ValueError("not a regular file")
+        if not os.path.samestat(original, info):
+            raise ValueError("file changed during inspection")
         prefix = stream.read(SAMPLE_BYTES)
     return {
         "type_hint": classify(prefix, complete=len(prefix) == info.st_size),
@@ -72,8 +83,8 @@ def main() -> int:
     args = parser.parse_args()
     if len(args.files) > MAX_FILES:
         parser.error(f"pass at most {MAX_FILES} files per run")
-    if not all(hasattr(os, flag) for flag in ("O_NOFOLLOW", "O_NONBLOCK")):
-        parser.error("this helper requires Linux or macOS")
+    if os.name == "nt" and not hasattr(os.path, "isreserved"):
+        parser.error("this helper requires Python 3.13 or later on Windows")
 
     failed = False
     for index, path in enumerate(args.files, start=1):

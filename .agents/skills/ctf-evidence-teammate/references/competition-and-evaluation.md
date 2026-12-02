@@ -14,7 +14,7 @@ task | owner | ready / active / handoff / accepted | evidence pointer or next ch
 
 ## Check the local tools once
 
-`command -v python3 file rg exiftool tshark jq sqlite3` shows which command-line tools are installed. Prefer Python's standard library for a small decoding task or JSON projection if it saves a setup step. Use Wireshark for a single conversation when the GUI is already available and TShark for repeated field projections. If a format-aware reader is unavailable, report which finding remains unverified.
+The [CSC Toolkit setup scripts](https://github.com/OliverOkolo/csc-toolkit#install-the-tools) list resolved executable paths in check mode. Run the check once per machine or shell session when availability is uncertain. On Windows, call the printed paths directly if commands are absent from PATH. Prefer Python's standard library for a small decoding task or JSON projection if it saves a setup step. Use Wireshark for a single conversation when the GUI is already available and TShark for repeated field projections. If a format-aware reader is unavailable, report which finding remains unverified.
 
 ## Why this skill is short
 
