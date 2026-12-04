@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "csc-toolkit"
+version = "0.2.0"
+description = "Offline CSC evidence analysis, decoding, defensive checks, and team coordination."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+csc-toolkit = "csc_toolkit.__main__:main"
+
+[tool.setuptools]
+packages = ["csc_toolkit", "csc_toolkit._probe"]
+
+[tool.setuptools.package-dir]
+"csc_toolkit._probe" = ".agents/skills/ctf-evidence-teammate/scripts"

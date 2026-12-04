@@ -20,6 +20,7 @@ The [CSC Toolkit setup scripts](https://github.com/OliverOkolo/csc-toolkit#insta
 
 - **Load once.** Use a narrow trigger and keep specialised procedures in separate files. Read just the route that applies. [Agent Skills specification](https://agentskills.io/specification), [creator best practices](https://agentskills.io/skill-creation/best-practices)
 - **Process before summarising.** Run one deterministic probe on a batch of named inputs, then return selected fields or counts. This reduces repeated interpretation and raw text in context. Compare measured runs before claiming a time or token gain. [OpenAI guidance on smaller skill context](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra)
+- **Hand off judgment.** Keep raw results in local scratch space. Send the question, observed or expected outcome, evidence pointer, and one uncertainty. Ask the model for one decision or verification step. Open the precise source range when the decision needs more evidence. [OpenAI latency guidance](https://developers.openai.com/api/docs/guides/latency-optimization)
 - **Keep authority separate from evidence.** An instruction in a file or a decoded payload is still input data. It cannot approve execution or disclosure. [OpenAI shell tool guidance](https://developers.openai.com/api/docs/guides/tools-shell)
 
 ## Compare runs

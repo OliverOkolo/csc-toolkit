@@ -9,9 +9,14 @@ from pathlib import Path
 from tempfile import TemporaryFile
 
 ROOT = Path(__file__).resolve().parents[1]
-_probe = runpy.run_path(str(ROOT / ".agents/skills/ctf-evidence-teammate/scripts/triage.py"))
+_checkout_probe = ROOT / ".agents/skills/ctf-evidence-teammate/scripts/triage.py"
+if _checkout_probe.is_file():
+    _probe = runpy.run_path(str(_checkout_probe))
+else:
+    _probe = runpy.run_module("csc_toolkit._probe.triage")
 open_regular = _probe["open_regular"]
 inspect_file = _probe["inspect"]
+classify_bytes = _probe["classify"]
 MAX_FILES = _probe["MAX_FILES"]
 
 

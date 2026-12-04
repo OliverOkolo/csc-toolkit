@@ -4,7 +4,7 @@ import argparse
 import json
 import sys
 
-from . import decode, files, flags, handoff, logs, packets, restore
+from . import decode, files, flags, handoff, logs, packets, restore, rsa, sqlite_inspect
 from .core import preview, visible
 
 
@@ -13,11 +13,13 @@ def main(argv=None):
     parser.add_argument("--json", action="store_true", help="emit compact JSON")
     commands = parser.add_subparsers(dest="command", required=True)
     for name, module, help_text in (
-        ("triage", files, "identify files and inspect selected metadata, ZIP members, or printable text"),
-        ("capture", packets, "summarise or look up HTTP exchanges in a saved capture"),
+        ("triage", files, "identify files and inspect selected metadata, containers, or printable text"),
+        ("capture", packets, "summarise HTTP, DNS, credentials, TCP streams, or USB HID in saved captures"),
         ("flag", flags, "check an exact flag format and optional evidence pointer"),
         ("logs", logs, "correlate saved JSON Lines by session or request ID"),
-        ("decode", decode, "replay explicit encoding transforms and show each step"),
+        ("decode", decode, "replay encoding transforms, auto-unwrap layers, brute-force XOR, or inspect JWTs"),
+        ("sqlite", sqlite_inspect, "inspect SQLite schemas, preview rows, or search tables read-only"),
+        ("rsa", rsa, "recover textbook RSA keys or plaintexts (factors, Fermat, small-e, Wiener, dp)"),
         ("handoff", handoff, "produce a short teammate handoff"),
         ("restore-check", restore, "compare restored bytes and run optional named tests"),
     ):
